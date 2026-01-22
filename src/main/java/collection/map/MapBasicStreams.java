@@ -18,10 +18,10 @@ public class MapBasicStreams {
 
     private static Map<Integer, Employee> getMapEmployeeWithDuplicateKeyException() {
         List<Employee> empList = GetEmployeeData.getEmployeeListWithOneMRecords();
-        System.out.println("The size of the list is :"+empList.size());
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The size of the list is :"+empList.size());
         //Java 8 using Lambdas
         Map<Integer, Employee> empMap =  empList.stream().collect(Collectors.toMap(Employee -> Employee.getEmpId(), Employee->Employee));
-        System.out.println("The size of the map is :"+empMap.size());
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The size of the map is :"+empMap.size());
         //Using Java 8 method reference
         Map<Integer, Employee> result = empList.stream() .collect(Collectors.toMap(Employee::getEmpId, Employee-> Employee));
         Map<Integer, Employee> result2 = empList.stream().collect(Collectors.toMap(Employee::getEmpId, Function.identity()));
@@ -35,11 +35,11 @@ public class MapBasicStreams {
         //Map<Integer, Employee> myMap =  empList.stream().collect(Collectors.toMap(Function.identity(), String::length, (e1, e2) -> e1));
         Map<Integer, Employee> result1 = empList.stream()
                 .collect(Collectors.toMap(Employee::getEmpId, Employee::new, (oldValue, newValue) -> newValue));
-        System.out.println("ListSize :"+empList.size());
-        System.out.println("MapSize :"+result1.size());
+        System.out.println // TODO: Consider using a logging framework like SLF4J("ListSize :"+empList.size());
+        System.out.println // TODO: Consider using a logging framework like SLF4J("MapSize :"+result1.size());
         Map<Integer, Employee> result2 = empList.stream()
                 .collect(Collectors.toMap(Employee::getEmpId, e->e , (oldValue, newValue) -> newValue, LinkedHashMap:: new));
-        System.out.println(result2);
+        System.out.println // TODO: Consider using a logging framework like SLF4J(result2);
         return result1;
     }
 }

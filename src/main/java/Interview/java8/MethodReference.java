@@ -4,7 +4,7 @@ interface Sayable{
 }
 public class MethodReference {
     public static void saySomething(){
-        System.out.println("Hello, this is static method.");
+        System.out.println // TODO: Consider using a logging framework like SLF4J("Hello, this is static method.");
     }
     public static void main(String[] args) {
         Sayable sayable = MethodReference::saySomething;
@@ -19,10 +19,10 @@ public class MethodReference {
     }
 
     public static void saySomething2(){
-        System.out.println("Hello, this is static method 2.");
+        System.out.println // TODO: Consider using a logging framework like SLF4J("Hello, this is static method 2.");
     }
 
     public static void saySomething3(String s){
-        System.out.println("Hello, this is static method 3.");
+        System.out.println // TODO: Consider using a logging framework like SLF4J("Hello, this is static method 3.");
     }
 }

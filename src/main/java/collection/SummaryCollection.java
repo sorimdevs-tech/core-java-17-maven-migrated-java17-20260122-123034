@@ -77,11 +77,11 @@ public class SummaryCollection {
         List<Employee> empList = GetEmployeeData.getEmployeeListWithfewRecords();
         //simple Interview.sorting
         empList = empList.stream().sorted(empSorterEmpId).toList();
-        empList.forEach(p-> System.out.println("EmpId "+p.getEmpId()));
+        empList.forEach(p-> System.out.println // TODO: Consider using a logging framework like SLF4J("EmpId "+p.getEmpId()));
         //different Interview.sorting
         empList = empList.stream().sorted(empSorterOtherWayFirstNam).toList();
         for (Employee employee : empList) {
-            System.out.println("The Names are "+employee.getEmpId()+"="+employee.getFirstname());
+            System.out.println // TODO: Consider using a logging framework like SLF4J("The Names are "+employee.getEmpId()+"="+employee.getFirstname());
         }
 
     }
@@ -113,7 +113,7 @@ public class SummaryCollection {
         Employee[] empArr = mapEmployee.values().toArray(new Employee[0]);
         for(Employee emp: empArr) {
             if(emp.getAgeInYrs()>0 ){
-                System.out.println("Name is :"+emp.getUserName());
+                System.out.println // TODO: Consider using a logging framework like SLF4J("Name is :"+emp.getUserName());
             }
         }
         //convert map to set
@@ -125,36 +125,36 @@ public class SummaryCollection {
         for (Employee employee : mapEmployee.entrySet().stream().map(Map.Entry::getValue).collect(Collectors.toSet())) {
            ageSet.add(employee.getAgeInYrs());
         }
-        System.out.println("AgesSet is :"+ageSet);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("AgesSet is :"+ageSet);
         //convert map to List
         List<Employee> empList  = mapEmployee.values().stream().toList();
-        System.out.println("List Size from Map is : :"+empList.size());
+        System.out.println // TODO: Consider using a logging framework like SLF4J("List Size from Map is : :"+empList.size());
         }
 
     private static void mapIterate() throws IOException {
         Map<Integer,Employee> mapEmployee = getEmployeeMap();
         //Using for each
         mapEmployee.forEach((id, name) -> {
-            System.out.println("Key : " + id + " value : " + name.getUserName());
+            System.out.println // TODO: Consider using a logging framework like SLF4J("Key : " + id + " value : " + name.getUserName());
         });
         // Using entry set using forEach
         mapEmployee.entrySet().stream().forEach(e ->
-                System.out.println("Key : " + e.getKey() + " value : " + e.getValue().getUserName())
+                System.out.println // TODO: Consider using a logging framework like SLF4J("Key : " + e.getKey() + " value : " + e.getValue().getUserName())
         );
         // using Entry Set
         for (Map.Entry<Integer, Employee> entry : mapEmployee.entrySet()) {
-            System.out.println("Key : " + entry.getKey() + " value : " + entry.getValue().getFirstname());
+            System.out.println // TODO: Consider using a logging framework like SLF4J("Key : " + entry.getKey() + " value : " + entry.getValue().getFirstname());
         }
         // Using for keyset
         for (Integer key : mapEmployee.keySet()) {
-            System.out.println("Key : " + key + " value : " + mapEmployee.get(key).getUserName());
+            System.out.println // TODO: Consider using a logging framework like SLF4J("Key : " + key + " value : " + mapEmployee.get(key).getUserName());
         }
         //This way is more suitable for when you need to remove some data while iterating.
 
         Iterator<Map.Entry<Integer, Employee>> iterator = mapEmployee.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry entry = iterator.next();
-            System.out.println("Key : " + entry.getKey() + " value : " + entry.getValue());
+            System.out.println // TODO: Consider using a logging framework like SLF4J("Key : " + entry.getKey() + " value : " + entry.getValue());
         }
     }
 

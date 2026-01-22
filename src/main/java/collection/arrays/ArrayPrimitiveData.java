@@ -15,7 +15,7 @@ public class ArrayPrimitiveData {
         int[] unitSoldArr =  Arrays.stream(salesArr).mapToInt(p -> p.getUnitsSold()).toArray();
         long end = new Date().getTime();
         log.info("Time taken to extract unit sold column into array :" +(end-start));
-        System.out.println("The Size of the unitSoldArr Arrays :"+unitSoldArr.length);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The Size of the unitSoldArr Arrays :"+unitSoldArr.length);
 
         return unitSoldArr;
 
@@ -27,7 +27,7 @@ public class ArrayPrimitiveData {
         double[] totaRevenueArr = Arrays.stream(salesArr).mapToDouble(p -> p.getTotalRevenue()).toArray();
         long end = new Date().getTime();
         log.info("Time taken to extract unit sold column into array :" +(end-start));
-        System.out.println("The Size of the totaRevenueArr Arrays :"+totaRevenueArr.length);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The Size of the totaRevenueArr Arrays :"+totaRevenueArr.length);
         return totaRevenueArr;
     }
 
@@ -37,7 +37,7 @@ public class ArrayPrimitiveData {
         String[] itemTypeArr = (String[]) Arrays.stream(salesArr).map(p -> p.getItemType()).toArray(String[]::new);
         long end = new Date().getTime();
         log.info("Time taken to extract unit sold column into itemTypeArr array :" +(end-start));
-        System.out.println("The Size of the itemTypeArr Arrays :"+itemTypeArr.length);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The Size of the itemTypeArr Arrays :"+itemTypeArr.length);
         return itemTypeArr;
     }
 }

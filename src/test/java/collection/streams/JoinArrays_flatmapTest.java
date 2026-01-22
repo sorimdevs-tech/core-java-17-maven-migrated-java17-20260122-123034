@@ -25,13 +25,13 @@ public class JoinArrays_flatmapTest {
 
     @Test
     public void join_arrays_by_Stream_of_flatMap_2() {
-        SimpleData[] data1 =  {new SimpleData("Mary", 30), new SimpleData("Tom", 40)};
-        SimpleData[] data2 =  {new SimpleData("Bob", 18), new SimpleData("John", 60)};
+        SimpleData[] data1 =  {new SimpleData("Mary", 30 // TODO: Consider extracting as named constant), new SimpleData("Tom", 40 // TODO: Consider extracting as named constant)};
+        SimpleData[] data2 =  {new SimpleData("Bob", 18 // TODO: Consider extracting as named constant), new SimpleData("John", 60)};
 
         SimpleData[] joinedArray = jArray.by_Stream_of_flatMap_2(data1, data2);
 
         assertEquals(4, joinedArray.length);
-        Arrays.stream(joinedArray).forEach(e->System.out.println(e.toString()));
+        Arrays.stream(joinedArray).forEach(e->System.out.println // TODO: Consider using a logging framework like SLF4J(e.toString()));
 
     }
 

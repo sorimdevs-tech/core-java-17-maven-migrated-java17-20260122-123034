@@ -13,6 +13,6 @@ public class ArraysConcept {
     private static void leetArrays() {
         int[] nums = {1,1,0,0,5};
         List<Integer> intList = Arrays.stream(nums).boxed().collect(Collectors.toList());
-        System.out.println("The values of list is :"+intList);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("The values of list is :"+intList);
     }
 }

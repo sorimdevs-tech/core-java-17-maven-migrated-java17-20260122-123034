@@ -53,7 +53,7 @@ public class ElementsCount {
         {
             if(entry.getValue() > 1)
             {
-                System.out.println("Duplicate Element : "+entry.getKey()+" - found "+entry.getValue()+" times.");
+                System.out.println // TODO: Consider using a logging framework like SLF4J("Duplicate Element : "+entry.getKey()+" - found "+entry.getValue()+" times.");
             }
         }
     }
@@ -66,7 +66,7 @@ public class ElementsCount {
                 .boxed()
                 .collect(Collectors.toSet());
 
-        System.out.println(duplicateElements);
+        System.out.println // TODO: Consider using a logging framework like SLF4J(duplicateElements);
     }
 
 

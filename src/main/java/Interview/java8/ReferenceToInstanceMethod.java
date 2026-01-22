@@ -13,7 +13,7 @@ public class ReferenceToInstanceMethod {
 
 
     private void sayHello() {
-        System.out.println("I am saying hello and I am not implementing th interface in the class");
+        System.out.println // TODO: Consider using a logging framework like SLF4J("I am saying hello and I am not implementing th interface in the class");
     }
 
 }
